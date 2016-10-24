@@ -27,11 +27,11 @@ tips:
 2、创建项目实现自动化测试。
 
 －－新建Item,选择构建一个自由风格的软件项目。填写项目名称，并选择项目运行节点，此示例填写上述准备的slave-nodejs-ut节点。
-![创建测试实例](https://oss-cn-hangzhou.aliyuncs.com/yqfiles/ca819517f4c1c5501d8962768848580bdb575025.png)
+![创建测试实例](https://github.com/ShanChain/devOps/raw/master/pic/ca819517f4c1c5501d8962768848580bdb575025.png)
 －－配置源码管理和代码分支，此示例中源代码使用GitHub管理。
-![源码管理](https://oss-cn-hangzhou.aliyuncs.com/yqfiles/d06024699b17ea4e8ef6a6aa40891a575546737b.png)
+![源码管理](https://github.com/ShanChain/devOps/raw/master/pic/d06024699b17ea4e8ef6a6aa40891a575546737b.png)
 －－配置构建触发器，此示例采用结合GitHub Webhooks & services实现自动触发项目执行。
-![构建触发器](https://oss-cn-hangzhou.aliyuncs.com/yqfiles/4e7f448f7cfe58f503446faa5bee08d7074d1637.png)
+![构建触发器](https://github.com/ShanChain/devOps/raw/master/pic/4e7f448f7cfe58f503446faa5bee08d7074d1637.png)
 －－在GitHub中添加Jenkins的service hook，完成自动触发实现。
 在GitHub 项目主页点击settings tab,左侧菜单栏选择Webhooks & services, Add Service，下拉框中选择Jenkins(Git plugin)。在Jenkins hook url对话框中填写${Jenkins IP}/github-webhook/，例如：
 
@@ -40,7 +40,7 @@ http://jenkins.cd****************.cn-beijing.alicontainer.com/github-webhook/
 ```
 
 －－增加Execute shell类型的构建步骤，编写shell脚本执行测试。
-![测试脚本](https://oss-cn-hangzhou.aliyuncs.com/yqfiles/c405b9521cd9b9eaf082c6c6cb37382eb6387a03.png)
+![测试脚本](https://github.com/ShanChain/devOps/raw/master/pic/c405b9521cd9b9eaf082c6c6cb37382eb6387a03.png)
 tips：
 在package.josn中添加
 
@@ -57,9 +57,9 @@ tips：
 
 3、添加如下触发器，设置只有在单元测试成功之后才执行自动构建镜像。
  
-![设置测试触发器](https://oss-cn-hangzhou.aliyuncs.com/yqfiles/85a0c731f28d83b7c30e45b790ccd863cdff1ccd.png)
+![设置测试触发器](https://github.com/ShanChain/devOps/raw/master/pic/85a0c731f28d83b7c30e45b790ccd863cdff1ccd.png)
 4、编写构建镜像和推送镜像的shell脚本。
-![构建镜像并更新](https://oss-cn-hangzhou.aliyuncs.com/yqfiles/b61e8f5fb2f91f85fc2d537e1e7fe58f923f7147.png)
+![构建镜像并更新](https://github.com/ShanChain/devOps/raw/master/pic/b61e8f5fb2f91f85fc2d537e1e7fe58f923f7147.png)
 本示例的Command如下：
 
 ```
