@@ -73,13 +73,13 @@ tips:用户可能需申请阿里云开发者资格使用阿里云的镜像仓库
 首次创建使用编排模板，创建nodejs-demo应用。
 ```
 express:
-image: 'registry.aliyuncs.com/qinyujia-test/nodejs-demo'
-expose:
-    - '22'
-    - '3000'
-restart: always
-labels:
-    aliyun.routing.port_3000: express
+  image: 'registry.aliyuncs.com/qinyujia-test/nodejs-demo'
+  expose:
+      - '22'
+      - '3000'
+  restart: always
+  labels:
+      aliyun.routing.port_3000: express
 ```
 2、选择刚刚创建的应用nodejs-demo, 创建触发器。
 ![创建触发器](http://img4.tbcdn.cn/L1/461/1/effc2c6b57b30c63972d55e15a3473ad9ff831ea) 
