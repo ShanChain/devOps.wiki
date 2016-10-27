@@ -70,6 +70,17 @@ sudo docker push registry.cn-hangzhou.aliyuncs.com/xxxxxxxx/jenkins-test
 tips:用户可能需申请阿里云开发者资格使用阿里云的镜像仓库。userName为阿里云账户名，password为docker仓库登陆密码。
 ###自动重新部署
 1、创建容器应用，例如创建nodejs-demo应用
+首次创建使用编排模板，创建nodejs-demo应用。
+```
+express:
+image: 'registry.aliyuncs.com/qinyujia-test/nodejs-demo'
+expose:
+    - '22'
+    - '3000'
+restart: always
+labels:
+    aliyun.routing.port_3000: express
+```
 2、选择刚刚创建的应用nodejs-demo, 创建触发器。
 ![创建触发器](http://img4.tbcdn.cn/L1/461/1/effc2c6b57b30c63972d55e15a3473ad9ff831ea) 
 3、在创建项目实现自动构建，推送镜像的shell脚本中添加一行,地址即为上文创建的触发器给出的触发器链接。
